@@ -483,6 +483,9 @@
       },
       "ac_output_frequency": {
         "name": "AC Output Frequency"
+      },
+      "energy_delivery_strategy": {
+        "name": "Energy Delivery Strategy"
       }
     }
   }

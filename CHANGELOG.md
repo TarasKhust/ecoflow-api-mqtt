@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Stream energy delivery strategy** — Adds an `Energy Delivery Strategy` select for Stream Ultra X, Ultra and AC Pro, matching the setting of the same name in the EcoFlow app: `Smart Meter Monitoring` follows the linked meter, `Semi-automated Monitoring` supplies the configured Base Load Power. It reads `powConsumptionMeasurement` and writes `cfgPowConsumptionMeasurement`. The operating mode select is unchanged.
+
 ## [1.10.29] - 2026-11-14
 
 ### Fixed
