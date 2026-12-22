@@ -853,7 +853,11 @@ class EcoFlowStreamSelect(EcoFlowBaseEntity, SelectEntity):
 
         state_key = self._select_def.get("state_key")
         if state_key:
-            return self._value_to_option.get(self.coordinator.data.get(state_key))
+            value = self.coordinator.data.get(state_key)
+            # bool is an int subclass (True == 1); lists and dicts are unhashable.
+            if type(value) is not int:
+                return None
+            return self._value_to_option.get(value)
 
         return None
 

@@ -87,6 +87,12 @@ class StreamEnergyDeliveryStrategyStateTest(unittest.TestCase):
                 entity, _ = make_entity(data)
                 self.assertIsNone(entity.current_option)
 
+    def test_non_integer_value_stays_unknown(self) -> None:
+        for value in (True, False, "1", 1.0, [1], {"value": 1}):
+            with self.subTest(value=value):
+                entity, _ = make_entity({"powConsumptionMeasurement": value})
+                self.assertIsNone(entity.current_option)
+
     def test_independent_of_operating_mode(self) -> None:
         entity, _ = make_entity(
             {
