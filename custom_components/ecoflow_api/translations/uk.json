@@ -358,6 +358,9 @@
       },
       "lcd_standby_time": {
         "name": "Час очікування екрану"
+      },
+      "energy_delivery_strategy": {
+        "name": "Стратегія подачі енергії"
       }
     }
   }

@@ -260,7 +260,7 @@ the device dropdown if your unit reports as a plain "Stream Ultra".
 | Feature | Details |
 | ------- | ------- |
 | **Sensors** | Battery level, solar power, grid power, system load, backup reserve |
-| **Controls** | AC1/AC2 switches, feed-in control, operating mode (Self-Powered/AI Mode, Custom display-only on Ultra X & AC Pro) |
+| **Controls** | AC1/AC2 switches, feed-in control, operating mode (Self-Powered/AI Mode, Custom display-only on Ultra X & AC Pro), energy delivery strategy (Semi-automated/Smart Meter Monitoring) |
 | **Numbers** | Backup reserve level (3-95%), charge/discharge limits |
 | **Binary** | Battery charging/discharging, solar generating, grid feed-in/consuming |
 
@@ -310,6 +310,13 @@ execution. Selecting Custom from Home Assistant is rejected with an error —
 switch modes in the EcoFlow app, as no confirmed command payload for entering
 Custom exists. This change adds no scheduling controls. Untested models keep the
 previous Self-Powered/AI Mode-only behavior.
+
+**Energy delivery strategy:** matches the setting of the same name in the EcoFlow
+app and is separate from the operating mode. With **Smart Meter Monitoring**
+(`powConsumptionMeasurement` = 2) the system follows the linked smart meter. With
+**Semi-automated Monitoring** (1) it does not use the meter and supplies the
+configured **Base Load Power** instead. Tested on Stream Ultra X; a unit that does
+not report the field shows Unknown.
 
 ### Smart Plug S401
 

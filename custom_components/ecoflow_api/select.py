@@ -222,6 +222,16 @@ STREAM_ULTRA_X_SELECT_DEFINITIONS = {
         },
         # Stream uses nested params: cfgEnergyStrategyOperateMode
     },
+    "energy_delivery_strategy": {
+        "name": "Energy Delivery Strategy",
+        "state_key": "powConsumptionMeasurement",
+        "param_key": "cfgPowConsumptionMeasurement",
+        "icon": "mdi:home-lightning-bolt",
+        "options": {
+            "Semi-automated Monitoring": 1,
+            "Smart Meter Monitoring": 2,
+        },
+    },
 }
 
 # Powerstream Micro Inverter Select Definitions
@@ -841,6 +851,14 @@ class EcoFlowStreamSelect(EcoFlowBaseEntity, SelectEntity):
                 return "Custom"
             return None
 
+        state_key = self._select_def.get("state_key")
+        if state_key:
+            value = self.coordinator.data.get(state_key)
+            # bool is an int subclass (True == 1); lists and dicts are unhashable.
+            if type(value) is not int:
+                return None
+            return self._value_to_option.get(value)
+
         return None
 
     async def async_select_option(self, option: str) -> None:
@@ -878,7 +896,7 @@ class EcoFlowStreamSelect(EcoFlowBaseEntity, SelectEntity):
                 _LOGGER.error("Invalid option %s for %s", option, self._select_key)
                 return
         else:
-            params = {}
+            params = {self._select_def["param_key"]: self._options_map[option]}
 
         payload = {
             "sn": device_sn,
